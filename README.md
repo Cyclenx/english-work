@@ -1,19 +1,41 @@
-# React + Vite
+# CropPulse Stake — Product Promotional Site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Product promotional website for **CropPulse Stake** by **AgriSense Tech Sdn. Bhd.** Built with React 19, Vite 8, Tailwind CSS v4, GSAP ScrollTrigger, and self-hosted Fontsource typography (`Barlow Semi Condensed`, `IBM Plex Sans`, `IBM Plex Mono`).
 
-Currently, two official plugins are available:
+## Running Locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Build for production and verify linting:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```bash
+npm run build
+npm run lint
+```
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Where to Edit Content
 
-## Expanding the ESLint configuration
+- **Company details, prices, email, and social URLs:** `src/config.js`
+- **English copy:** `src/locales/en.js`
+- **Bahasa Melayu copy:** `src/locales/bm.js` (keep keys identical to `en.js`)
+- **Theme colours and typography tokens:** `src/index.css` (`@theme` block)
+- **Industry calculator heuristics:** top of `src/components/FarmCalculator.jsx`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Adding Gallery Photographs
+
+1. Place optimised photographs inside `public/gallery/`.
+2. Register each file in `src/data/gallery.js` with `category` set to `hardware`, `field`, or `progress`.
+3. Add matching `titleKey`, `captionKey`, and `altKey` strings to both `src/locales/en.js` and `src/locales/bm.js`.
+
+## Adding Optional Videos
+
+See `public/videos/README.md` for supported filenames (`hero.mp4`, `teardown.mp4`, `soil.mp4`, `network.mp4`) and the `ffmpeg` command for scrub-friendly all-intra encoding.
+
+## Pre-Launch TODOs
+
+- [ ] Replace placeholder email `hello@agrisensetech.my` in `src/config.js` with the verified company inbox.
+- [ ] Replace placeholder social URLs (Instagram, Facebook, LinkedIn, WhatsApp) in `src/config.js`.
+- [ ] Add real field and prototype photographs into `public/gallery/` and register them in `src/data/gallery.js`.

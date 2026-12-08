@@ -1,97 +1,112 @@
 @import "tailwindcss";
+@import "@fontsource/barlow-semi-condensed/600.css";
+@import "@fontsource/barlow-semi-condensed/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
 @theme {
-  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-obsidian: #090A0C;
+  --color-surface: #111316;
+  --color-surface-elevated: #171A1F;
+  --color-ink: #F4F5F7;
+  --color-ink-muted: #9CA3AF;
+  --color-ink-subtle: #6B7280;
+  --color-emerald-accent: #10B981;
+  --color-emerald-bright: #34D399;
+  --color-amber-alert: #F59E0B;
+  --color-red-alert: #EF4444;
+  --color-line: rgba(255, 255, 255, 0.1);
+
+  --font-display: "Barlow Semi Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
-  html.lenis,
-  html.lenis body {
-    height: auto;
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
   }
 
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
-  html,
   body {
     margin: 0;
-    padding: 0;
-    background-color: #050706;
-    color: #F4F4F5;
-    font-family: var(--font-sans);
-    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-accent);
+    outline-offset: 2px;
   }
 }
 
-/* Luxury editorial dark glass with subtle inner top specular highlight */
-.luxury-glass {
-  background-color: rgba(9, 9, 11, 0.45);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Precision linear range slider */
-input[type='range'].industrial-slider {
+/* Precision range slider */
+input[type="range"].cp-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.14);
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 1px;
   outline: none;
 }
 
-input[type='range'].industrial-slider::-webkit-slider-thumb {
+input[type="range"].cp-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 18px;
+  width: 14px;
+  height: 20px;
   border-radius: 2px;
   background: #10B981;
-  border: 1px solid #050706;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-input[type='range'].industrial-slider::-webkit-slider-thumb:hover {
-  background: #34D399;
-}
-
-input[type='range'].industrial-slider::-moz-range-thumb {
-  width: 12px;
-  height: 18px;
-  border-radius: 2px;
-  background: #10B981;
-  border: 1px solid #050706;
+  border: 2px solid #090A0C;
   cursor: pointer;
 }
 
-/* Minimal dark scrollbar */
+input[type="range"].cp-range::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: #10B981;
+  border: 2px solid #090A0C;
+  cursor: pointer;
+}
+
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050706;
+  background: #090A0C;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.6);
 }
